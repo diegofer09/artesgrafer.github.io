@@ -1,0 +1,65 @@
+/* Custom Styles that go beyond Tailwind utilities */
+
+/* Premium Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0B0F19;
+    /* brand dark */
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1e3a8a;
+    /* brand blue */
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #facc15;
+    /* brand accent */
+}
+
+/* Base styles for the form transition */
+.form-step {
+    transition: all 0.4s ease-in-out;
+}
+
+.form-step.hidden {
+    display: none;
+    opacity: 0;
+    transform: translateX(20px);
+}
+
+.form-step.active-step {
+    display: block;
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* 3D hover effect utility classes */
+.perspective-1000 {
+    perspective: 1000px;
+}
+
+.rotate-y-6 {
+    transform: rotateY(6deg);
+}
+
+/* Infinite Marquee Animation for Promotions Section */
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    /* Transform left by 50% since we duplicate elements in inner container */
+    100% { transform: translateX(calc(-50% - 0.5rem)); } 
+}
+
+.animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 25s linear infinite;
+}
+
+.animate-marquee:hover {
+    animation-play-state: paused;
+}

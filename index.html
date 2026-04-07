@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artes Grafer | Diseño e Impresión de Alta Calidad</title>
+    <meta name="description"
+        content="Diseño e impresión de alta calidad, sin retrasos ni excusas. Artes Grafer transforma tus ideas en piezas visuales que venden.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            light: '#f8fafc',
+                            accent: '#facc15', // Vibrant Yellow
+                            accentHover: '#eab308',
+                            blue: '#1e3a8a', // Deep Blue
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body
+    class="bg-brand-dark text-brand-light font-sans antialiased overflow-hidden selection:bg-brand-accent selection:text-brand-dark cursor-none"
+    id="body-content">
+
+    <!-- Custom Cursor -->
+    <div id="custom-cursor"
+        class="fixed top-0 left-0 w-8 h-8 rounded-full border-2 border-brand-accent pointer-events-none z-[9999] mix-blend-difference transition-all duration-100 ease-out transform -translate-x-1/2 -translate-y-1/2 hidden md:block opacity-0">
+    </div>
+    <div id="custom-cursor-dot"
+        class="fixed top-0 left-0 w-2 h-2 rounded-full bg-brand-accent pointer-events-none z-[9999] mix-blend-difference transition-transform duration-75 ease-out transform -translate-x-1/2 -translate-y-1/2 hidden md:block opacity-0">
+    </div>
+
+    <!-- Preloader -->
+    <div id="preloader"
+        class="fixed inset-0 z-[100] bg-brand-dark flex flex-col items-center justify-center transition-all duration-700 ease-in-out">
+        <div class="relative w-64 h-auto mb-8 animate-pulse flex items-center justify-center">
+            <img src="logos/logo%20sin%20fondo%20blanco.png" alt="Artes Grafer Logo"
+                class="w-full h-auto object-contain drop-shadow-[0_0_15px_rgba(250,204,21,0.3)]">
+        </div>
+        <div class="w-64 h-1 bg-white/10 rounded-full overflow-hidden">
+            <div id="preloader-progress" class="h-full bg-brand-accent w-0 transition-all duration-[2500ms] ease-out">
+            </div>
+        </div>
+        <p class="mt-4 text-brand-accent font-bold tracking-[0.2em] text-sm uppercase">Cargando...</p>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-brand-dark/90 backdrop-blur-md border-b border-white/10"
+        id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <a href="#"
+                        class="bg-white/95 px-5 py-3 rounded-2xl shadow-lg border border-white/20 hover:scale-105 transition-transform drop-shadow-[0_0_10px_rgba(255,255,255,0.1)]">
+                        <img src="logos/logo%20sin%20fondo.png" alt="Artes Grafer"
+                            class="h-14 md:h-16 lg:h-20 w-auto object-contain">
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#servicios"
+                        class="text-sm font-semibold hover:text-brand-accent transition-colors">Servicios</a>
+                    <a href="#imprenta"
+                        class="text-sm font-semibold hover:text-brand-accent transition-colors">Imprenta</a>
+                    <a href="#ubicacion"
+                        class="text-sm font-semibold hover:text-brand-accent transition-colors">Ubicación</a>
+                    <a href="#contacto"
+                        class="text-sm font-semibold hover:text-brand-accent transition-colors">Contactos</a>
+                    <a href="#cotizador"
+                        class="bg-brand-accent hover:bg-brand-accentHover text-brand-dark font-bold px-6 py-2.5 rounded-full transition-transform hover:scale-105 shadow-[0_0_15px_rgba(250,204,21,0.4)]">
+                        Cotizar Ahora
+                    </a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-brand-accent focus:outline-none">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <!-- Menu Icon -->
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark/95 backdrop-blur-xl border-b border-white/10">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#servicios"
+                    class="block px-3 py-3 text-base font-semibold text-center hover:text-brand-accent border-b border-white/10">Servicios</a>
+                <a href="#imprenta"
+                    class="block px-3 py-3 text-base font-semibold text-center hover:text-brand-accent border-b border-white/10">Imprenta</a>
+                <a href="#ubicacion"
+                    class="block px-3 py-3 text-base font-semibold text-center hover:text-brand-accent border-b border-white/10">Ubicación</a>
+                <a href="#contacto"
+                    class="block px-3 py-3 text-base font-semibold text-center hover:text-brand-accent border-b border-white/10">Contactos</a>
+                <a href="#cotizador"
+                    class="block px-3 py-3 mt-4 text-center bg-brand-accent text-brand-dark font-bold rounded-full">Cotizar
+                    Ahora</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 z-0">
+            <!-- Provided Hero Image Background -->
+            <img src="../hero_interactivo_v3_artes_grafer/screen.png" alt="Artes Grafer Diseño"
+                class="w-full h-full object-cover opacity-20">
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/90 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-brand-dark/50"></div>
+            <!-- Decorative Glow -->
+            <div
+                class="absolute top-1/4 -left-20 w-96 h-96 bg-brand-accent/20 rounded-full blur-[120px] mix-blend-screen filter animate-pulse-slow">
+            </div>
+            <div
+                class="absolute bottom-1/4 -right-20 w-96 h-96 bg-brand-blue/30 rounded-full blur-[120px] mix-blend-screen filter animate-pulse-slow delay-1000">
+            </div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="max-w-2xl opacity-0 animate-fade-in-up">
+                    <div
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-6 backdrop-blur-sm">
+                        <span class="flex h-2 w-2 relative">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-accent opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-accent"></span>
+                        </span>
+                        <span class="text-sm font-semibold text-brand-light tracking-wide">Calidad Premium
+                            Garantizada</span>
+                    </div>
+
+                    <h1 class="text-5xl md:text-7xl font-black leading-[1.1] mb-6 tracking-tight break-words whitespace-normal break-all sm:break-normal">
+                        Diseño e Impresión que <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-yellow-200 inline-block max-w-full">
+                            No Acepta Excusas.
+                        </span>
+                    </h1>
+
+                    <p class="text-lg md:text-xl text-gray-300 mb-10 leading-relaxed font-medium">
+                        Olvídate del miedo al "mal diseño" o a las entregas tardías. En <strong class="text-white">Artes
+                            Grafer</strong> transformamos tus ideas en piezas visuales imponentes que comunican,
+                        impactan y venden.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 mb-6">
+                        <a href="#cotizador"
+                            class="inline-flex justify-center items-center bg-brand-accent hover:bg-brand-accentHover text-brand-dark font-black text-lg px-8 py-4 rounded-full transition-all hover:scale-105 shadow-[0_0_20px_rgba(250,204,21,0.3)] hover:shadow-[0_0_30px_rgba(250,204,21,0.5)] group">
+                            Cotizar Mi Proyecto
+                            <svg class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                        <a href="#ubicacion"
+                            class="inline-flex justify-center items-center bg-white/5 hover:bg-white/10 text-white font-bold text-lg px-8 py-4 rounded-full border border-white/10 hover:border-white/20 transition-all backdrop-blur-sm gap-2">
+                            <svg class="w-5 h-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            Estamos en La Paz y Tarija
+                        </a>
+                    </div>
+                    
+                    <div class="flex items-center gap-3 text-sm text-gray-300 bg-brand-accent/10 border border-brand-accent/20 px-4 py-3 rounded-full mb-2 w-fit">
+                        <svg class="w-5 h-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>
+                        Envíos a nivel nacional <strong class="text-brand-accent">(Cubrimos 50% del costo)</strong>
+                    </div>
+
+                    <!-- Trust Bar -->
+                    <div class="mt-12 pt-8 border-t border-white/10 flex items-center gap-6 opacity-80">
+                        <div class="flex -space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-gray-600 border-2 border-brand-dark overflow-hidden">
+                                <img src="https://i.pravatar.cc/100?img=1" alt="Cliente"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-gray-600 border-2 border-brand-dark overflow-hidden">
+                                <img src="https://i.pravatar.cc/100?img=2" alt="Cliente"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-gray-600 border-2 border-brand-dark overflow-hidden">
+                                <img src="https://i.pravatar.cc/100?img=3" alt="Cliente"
+                                    class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <p class="text-sm font-medium text-gray-400">
+                            Más de <strong class="text-white">+ 60 marcas</strong> confían en nosotros.
+                        </p>
+                    </div>
+
+                    <!-- Marcas Carrusel Sutil -->
+                    <div
+                        class="mt-8 overflow-hidden relative opacity-70 hover:opacity-100 transition-opacity duration-300 w-full max-w-lg">
+                        <div
+                            class="absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-brand-dark to-transparent z-10 pointer-events-none">
+                        </div>
+                        <div
+                            class="absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-brand-dark to-transparent z-10 pointer-events-none">
+                        </div>
+                        <div
+                            class="animate-marquee flex items-center gap-10 text-gray-500 font-bold uppercase text-[10px] tracking-widest whitespace-nowrap">
+                            <span>Empresa Alpha</span> • <span>Grupo Omega</span> • <span>Corporación Z</span> •
+                            <span>Industrias Beta</span> • <span>Consultora Sigma</span> • <span>Agencia Delta</span> •
+                            <span>Empresa Alpha</span> • <span>Grupo Omega</span> • <span>Corporación Z</span> •
+                            <span>Industrias Beta</span> • <span>Consultora Sigma</span> • <span>Agencia Delta</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hidden lg:block relative opacity-0 animate-fade-in-up" style="animation-delay: 0.3s;">
+                    <!-- Preloader Image visual context -->
+                    <div class="relative group perspective-1000">
+                        <div
+                            class="absolute -inset-1 bg-gradient-to-r from-brand-accent to-brand-blue rounded-3xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200">
+                        </div>
+                        <div
+                            class="relative rounded-3xl overflow-hidden border border-white/20 bg-white/95 backdrop-blur-xl transform transition-transform duration-500 hover:rotate-y-6 hover:scale-[1.02] p-10 flex flex-col items-center justify-center min-h-[420px] shadow-2xl">
+                            <img src="logos/logo%20sin%20fondo.png" alt="Artes Grafer Logo"
+                                class="w-full max-w-sm h-auto object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500">
+                            <div class="mt-10 text-center">
+                                <p class="text-brand-accent font-black tracking-widest text-sm uppercase mb-2">Diseño
+                                    Premium</p>
+                                <p class="text-brand-dark text-xl font-bold">Impresión sin límites</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promociones Especiales Banner -->
+    <section class="relative bg-brand-accent py-12 overflow-hidden border-y-4 border-brand-dark">
+        <!-- Floating shapes for background -->
+        <div class="absolute inset-0 opacity-10">
+            <div
+                class="absolute top-0 right-0 w-64 h-64 bg-white rounded-full mix-blend-overlay filter blur-3xl transform translate-x-1/2 -translate-y-1/2">
+            </div>
+            <div
+                class="absolute bottom-0 left-0 w-64 h-64 bg-black rounded-full mix-blend-overlay filter blur-3xl transform -translate-x-1/2 translate-y-1/2">
+            </div>
+        </div>
+
+        <div class="relative z-10 flex flex-col md:flex-row items-center gap-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- CTA Side -->
+            <div class="md:w-1/3 flex flex-col items-center md:items-start text-center md:text-left z-20">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1 bg-black/10 rounded-full mb-3 shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]">
+                    <span class="relative flex h-3 w-3">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-600 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+                    </span>
+                    <span class="text-xs font-black uppercase text-brand-dark tracking-widest">Nuevas Promos</span>
+                </div>
+                <h2 class="text-4xl font-black text-brand-dark mb-4 leading-tight uppercase">
+                    Promociones <br>Semanales
+                </h2>
+                <p class="text-brand-dark/80 font-bold mb-6 text-sm md:text-base">
+                    Haz clic aquí o escríbenos directo a WhatsApp para descubrir los descuentos exclusivos activos de
+                    esta semana.
+                </p>
+                <a href="https://wa.me/59169663851?text=Hola%20Artes%20Grafer%2C%20quisiera%20conocer%20las%20promociones%20de%20esta%20semana."
+                    target="_blank" rel="noopener noreferrer"
+                    class="inline-flex justify-center items-center bg-brand-dark hover:bg-black text-white font-black text-sm md:text-base px-6 py-4 rounded-full transition-all hover:scale-105 shadow-xl group">
+                    <svg class="w-6 h-6 mr-3 text-green-400 group-hover:scale-110 transition-transform"
+                        fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                    </svg>
+                    Consulte Ahora
+                </a>
+            </div>
+
+            <!-- Marquee Side -->
+            <div
+                class="md:w-2/3 overflow-hidden relative rounded-3xl border-4 border-brand-dark/20 bg-brand-dark p-3 shadow-2xl">
+                <!-- Gradients for smooth fade out at edges -->
+                <div
+                    class="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-brand-dark to-transparent z-10 pointer-events-none">
+                </div>
+                <div
+                    class="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-brand-dark to-transparent z-10 pointer-events-none">
+                </div>
+
+                <div class="animate-marquee gap-4 align-middle">
+                    <!-- Images (Duplicate set to create continuous loop) -->
+                    <!-- Set 1 -->
+                    <div
+                        class="w-48 h-48 md:w-60 md:h-60 flex-shrink-0 rounded-2xl overflow-hidden shadow-lg border border-white/10 group bg-gray-900 flex justify-center items-center">
+                        <img src="logos/121044947_2417440868552655_1742273049769914836_n.jpg"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            alt="Promo">
+                    </div>
+                    <div
+                        class="w-48 h-48 md:w-60 md:h-60 flex-shrink-0 rounded-2xl overflow-hidden shadow-lg border border-white/10 group bg-brand-dark flex justify-center items-center p-4">
+                        <img src="logos/pagina_web.png"
+                            class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500"
+                            alt="Promo">
+                    </div>
+                    <div
+                        class="w-48 h-48 md:w-60 md:h-60 flex-shrink-0 rounded-2xl overflow-hidden shadow-lg border border-white/10 group bg-gray-900 flex justify-center items-center">
+                        <img src="logos/afiches.jpg"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            alt="Promo">
+                    </div>
+                    <div
+                        class="w-48 h-48 md:w-60 md:h-60 flex-shrink-0 rounded-2xl overflow-hidden shadow-lg border border-white/10 group bg-brand-dark flex justify-center items-center p-4">
+                        <img src="logos/catalogo_digital.png"
+                            class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500"
+                            alt="Promo">
+                    </div>
+                    <div
+                        class="w-48 h-48 md:w-60 md:h-60 flex-shrink-0 rounded-2xl overflow-hidden shadow-lg border border-white/10 group bg-gray-900 flex justify-center items-center">
+                        <img src="logos/hojas%20membretadas.jpg"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            alt="Promo">
+                    </div>
+                    <div
+                        class="w-48 h-48 md:w-60 md:h-60 flex-shrink-0 rounded-2xl overflow-hidden shadow-lg border border-white/10 group bg-brand-dark flex justify-center items-center p-4">
+                        <img src="logos/tarjeta_digital.png"
+                            class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500"
+                            alt="Promo">
+                    </div>
+
+                    <!-- Set 2 (Duplicated for infinite scroll) -->
+                    <div
+                        class="w-48 h-48 md:w-60 md:h-60 flex-shrink-0 rounded-2xl overflow-hidden shadow-lg border border-white/10 group bg-gray-900 flex justify-center items-center">
+                        <img src="logos/121044947_2417440868552655_1742273049769914836_n.jpg"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            alt="Promo">
+                    </div>
+                    <div
+                        class="w-48 h-48 md:w-60 md:h-60 flex-shrink-0 rounded-2xl overflow-hidden shadow-lg border border-white/10 group bg-brand-dark flex justify-center items-center p-4">
+                        <img src="logos/pagina_web.png"
+                            class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500"
+                            alt="Promo">
+                    </div>
+                    <div
+                        class="w-48 h-48 md:w-60 md:h-60 flex-shrink-0 rounded-2xl overflow-hidden shadow-lg border border-white/10 group bg-gray-900 flex justify-center items-center">
+                        <img src="logos/afiches.jpg"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            alt="Promo">
+                    </div>
+                    <div
+                        class="w-48 h-48 md:w-60 md:h-60 flex-shrink-0 rounded-2xl overflow-hidden shadow-lg border border-white/10 group bg-brand-dark flex justify-center items-center p-4">
+                        <img src="logos/catalogo_digital.png"
+                            class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500"
+                            alt="Promo">
+                    </div>
+                    <div
+                        class="w-48 h-48 md:w-60 md:h-60 flex-shrink-0 rounded-2xl overflow-hidden shadow-lg border border-white/10 group bg-gray-900 flex justify-center items-center">
+                        <img src="logos/hojas%20membretadas.jpg"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            alt="Promo">
+                    </div>
+                    <div
+                        class="w-48 h-48 md:w-60 md:h-60 flex-shrink-0 rounded-2xl overflow-hidden shadow-lg border border-white/10 group bg-brand-dark flex justify-center items-center p-4">
+                        <img src="logos/tarjeta_digital.png"
+                            class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500"
+                            alt="Promo">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section (Solution) -->
+    <section id="servicios" class="py-24 relative bg-black/40 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-accent font-bold tracking-widest uppercase text-sm mb-3 block">Herramientas
+                    Digitales</span>
+                <h2 class="text-4xl md:text-5xl font-black mb-6">Lleva tu negocio al <br /><span
+                        class="text-brand-accent">siguiente nivel</span></h2>
+                <p class="text-gray-400 text-lg">Soluciones tecnológicas de alto impacto para destacar en internet,
+                    captar clientes 24/7 y automatizar tus ventas de verdad.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <div class="bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:border-brand-accent/50 hover:bg-white/10 transition-all duration-300 group shadow-lg hover:shadow-[0_0_20px_rgba(250,204,21,0.15)] flex flex-col h-full">
+                    <div class="h-56 overflow-hidden relative bg-brand-dark p-6 flex justify-center items-center">
+                        <img src="logos/pagina_web.png" alt="Páginas Web Profesionales" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700 drop-shadow-2xl">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-3 group-hover:text-brand-accent transition-colors">Páginas Web Profesionales</h3>
+                            <div class="space-y-2 mt-4 text-sm">
+                                <p class="text-gray-300">Creamos tu presencia en internet con sitios modernos, rápidos y adaptables a celulares.</p>
+                                <p class="text-gray-300 mt-2 flex items-start gap-2"><svg class="w-4 h-4 text-brand-accent mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> <span><strong class="text-white">Incluye:</strong> Diseño personalizado y optimización.</span></p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/10 flex justify-between items-center">
+                            <span class="text-sm text-gray-400">Inversión:</span>
+                            <span class="text-xl font-black text-brand-accent">Desde 450 Bs.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:border-brand-accent/50 hover:bg-white/10 transition-all duration-300 group shadow-lg hover:shadow-[0_0_20px_rgba(250,204,21,0.15)] flex flex-col h-full">
+                    <div class="h-56 overflow-hidden relative bg-brand-dark p-6 flex justify-center items-center">
+                        <img src="logos/catalogo_digital.png" alt="Catálogos Digitales Interactivos" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700 drop-shadow-2xl">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-3 group-hover:text-brand-accent transition-colors">Catálogos Interactivos</h3>
+                            <div class="space-y-2 mt-4 text-sm"><p class="text-gray-300">Diseñamos catálogos elegantes y fáciles de compartir por WhatsApp o redes sociales.</p></div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/10 flex justify-between items-center">
+                            <span class="text-sm text-gray-400">Inversión:</span>
+                            <span class="text-xl font-black text-brand-accent">Desde 150 Bs.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 - Automatizacion -->
+                <div class="bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:border-brand-accent/50 hover:bg-white/10 transition-all duration-300 group shadow-lg hover:shadow-[0_0_20px_rgba(250,204,21,0.15)] flex flex-col h-full">
+                    <div class="h-56 overflow-hidden relative bg-brand-dark p-6 flex justify-center items-center">
+                        <img src="logos/automatizacion_whatsapp_bussines.png" alt="Automatización WhatsApp" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700 drop-shadow-2xl">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-3 group-hover:text-brand-accent transition-colors">Automatización WhatsApp</h3>
+                            <div class="space-y-2 mt-4 text-sm"><p class="text-gray-300">Configuramos respuestas rápidas, catálogos internos y mensajes automáticos.</p></div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/10 flex justify-between items-center">
+                            <span class="text-sm text-gray-400">Inversión:</span>
+                            <span class="text-xl font-black text-brand-accent">Desde 150 Bs.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4: Redes Sociales ENHANCED -->
+                <div class="md:col-span-2 lg:col-span-3 bg-gradient-to-br from-brand-dark via-brand-dark/95 to-brand-blue/40 border border-brand-accent/40 rounded-3xl overflow-hidden hover:border-brand-accent hover:to-brand-blue/60 transition-all duration-500 group shadow-[0_0_30px_rgba(30,58,138,0.5)] flex flex-col md:flex-row h-full">
+                    <div class="md:w-1/3 overflow-hidden relative bg-black/40 p-10 flex justify-center items-center gap-6">
+                        <svg class="w-16 h-16 text-white group-hover:-translate-y-2 transition-transform duration-500" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" /></svg>
+                        <svg class="w-20 h-20 text-green-400 group-hover:scale-110 transition-transform duration-500" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" /></svg>
+                    </div>
+                    <div class="md:w-2/3 p-8 flex-grow flex flex-col justify-between">
+                        <div>
+                            <span class="text-brand-accent text-sm font-bold uppercase tracking-wider mb-2 block">Dominamos el Algoritmo</span>
+                            <h3 class="text-3xl font-black text-white mb-4 group-hover:text-brand-accent transition-colors">Manejo de Redes Sociales</h3>
+                            <div class="space-y-3 mt-4 text-base">
+                                <p class="text-gray-300">Impulsa tu alcance en video corto y venta directa con una estrategia exclusivamente para conseguir interacción viral y cierres de venta fluidos. Llevamos a tus clientes desde TikTok directo a tu WhatsApp.</p>
+                                <p class="text-gray-200 mt-4 flex items-start gap-2 bg-white/5 p-4 rounded-2xl border border-white/10"><svg class="w-5 h-5 text-brand-accent mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> <span><strong class="text-white">Plan Básico Inicial:</strong> Creación de cuenta TikTok, alcance acelerado para En Vivos, y pequeño catálogo de WhatsApp Business.</span></p>
+                            </div>
+                        </div>
+                        <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
+                            <div>
+                                <span class="text-sm text-gray-400 block">Inversión mensual:</span>
+                                <span class="text-2xl font-black text-brand-accent">Desde 250 Bs.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hidden Extra Digital Services -->
+            <div id="digital-extra" class="hidden grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
+                <div class="bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:border-brand-accent/50 hover:bg-white/10 transition-all duration-300 group shadow-lg">
+                    <div class="h-56 overflow-hidden relative bg-brand-dark p-6 flex justify-center items-center">
+                        <img src="logos/tarjeta_digital.png" alt="Tarjetas Digitales" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-3">Tarjetas Digitales</h3>
+                        <p class="text-gray-300 text-sm">Botones interactivos para que clientes te llamen, vean tu ubicación o guarden tu contacto con un toque.</p>
+                        <div class="mt-6 pt-4 border-t border-white/10 flex justify-between items-center">
+                            <span class="text-sm text-gray-400">Inversión:</span>
+                            <span class="text-xl font-black text-brand-accent">Desde 70 Bs.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:border-brand-accent/50 hover:bg-white/10 transition-all duration-300 group shadow-lg">
+                    <div class="h-56 overflow-hidden relative bg-brand-dark p-6 flex justify-center items-center">
+                        <img src="logos/invitacion_digital.png" alt="Invitaciones" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-3">Invitaciones Digitales</h3>
+                        <p class="text-gray-300 text-sm">Confirmación de asistencia, mapa de ubicación y diseños únicos en el celular.</p>
+                        <div class="mt-6 pt-4 border-t border-white/10 flex justify-between items-center">
+                            <span class="text-sm text-gray-400">Inversión:</span>
+                            <span class="text-xl font-black text-brand-accent">Desde 65 Bs.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:border-brand-accent/50 hover:bg-white/10 transition-all duration-300 group shadow-lg">
+                    <div class="h-56 overflow-hidden relative bg-brand-dark p-6 flex justify-center items-center">
+                        <img src="logos/chatboot_whatsapp.png" alt="Chatbots" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-3">Chatbots para WhatsApp</h3>
+                        <p class="text-gray-300 text-sm">Respuesta inmediata. Asistentes que atienden y filtran pedidos ahorrándote horas de labor manual.</p>
+                        <div class="mt-6 pt-4 border-t border-white/10 flex justify-between items-center">
+                            <span class="text-sm text-gray-400">Inversión:</span>
+                            <span class="text-xl font-black text-brand-accent">Desde 85 Bs.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product QR -->
+                <div class="bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:border-brand-accent/50 hover:bg-white/10 transition-all duration-300 group shadow-lg">
+                    <div class="h-56 overflow-hidden relative bg-brand-dark p-6 flex justify-center items-center">
+                        <img src="logos/catalogo_qr.png" alt="Catálogos QR" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-3">Catálogos por QR</h3>
+                        <p class="text-gray-300 text-sm">Ideal para restaurantes o tiendas físicas. Tus clientes escanean un elegante código QR y acceden a tu menú en su celular.</p>
+                        <div class="mt-6 pt-4 border-t border-white/10 flex justify-between items-center">
+                            <span class="text-sm text-gray-400">Inversión:</span>
+                            <span class="text-xl font-black text-brand-accent">Desde 120 Bs.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 flex justify-center w-full relative z-20">
+                <button id="btn-digital-extra" class="inline-flex justify-center items-center bg-transparent border-2 border-brand-accent text-brand-accent hover:bg-brand-accent hover:text-brand-dark font-black text-lg px-8 py-4 rounded-full transition-all group shadow-[0_0_15px_rgba(250,204,21,0.2)] hover:shadow-[0_0_25px_rgba(250,204,21,0.4)] cursor-pointer">
+                    <span class="btn-text">Ver todas las herramientas digitales</span>
+                    <svg class="ml-3 w-6 h-6 transition-transform duration-300 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Imprenta y Papelería Corporativa Section -->
+    <section id="imprenta" class="py-24 relative bg-brand-dark overflow-hidden border-b border-white/5">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/40 to-transparent pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-4xl md:text-5xl font-black mb-6">Imprenta y Papelería <br /><span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-yellow-200">Corporativa</span>
+                </h2>
+                <p class="text-gray-400 text-lg">Soluciones impresas con acabados de alta calidad para potenciar tu
+                    marca.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <div
+                    class="bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:border-brand-accent/50 hover:bg-white/10 transition-all duration-300 group shadow-lg hover:shadow-[0_0_20px_rgba(250,204,21,0.15)] flex flex-col h-full">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="logos/121044947_2417440868552655_1742273049769914836_n.jpg"
+                            alt="Tarjetas de Presentación"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <span
+                            class="absolute bottom-4 left-4 bg-brand-accent text-brand-dark text-xs font-bold px-3 py-1 rounded-full shadow-lg">Más
+                            Vendido</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3
+                                class="text-xl font-bold text-white mb-3 group-hover:text-brand-accent transition-colors">
+                                Tarjetas de Presentación (Full Color)</h3>
+                            <div class="space-y-2 mt-4 text-sm">
+                                <p class="text-gray-300 flex items-start gap-2"><svg
+                                        class="w-4 h-4 text-brand-accent mt-0.5" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7"></path>
+                                    </svg> <span><strong class="text-white">Material:</strong> Cartulina Couché de 300g
+                                        con acabado mate o brillante.</span></p>
+                                <p class="text-gray-300 flex items-start gap-2"><svg
+                                        class="w-4 h-4 text-brand-accent mt-0.5" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7"></path>
+                                    </svg> <span><strong class="text-white">Empezando en:</strong> 1.000
+                                        unidades.</span></p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/10 flex justify-between items-center">
+                            <span class="text-sm text-gray-400">Inversión:</span>
+                            <span class="text-xl font-black text-brand-accent">Desde 230 Bs.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4: Folders Corporativos -->
+                <div
+                    class="bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:border-brand-accent/50 hover:bg-white/10 transition-all duration-300 group shadow-lg hover:shadow-[0_0_20px_rgba(250,204,21,0.15)] flex flex-col h-full">
+                    <div class="h-56 overflow-hidden bg-gray-900 relative">
+                        <img src="logos/653710940_906977265516890_6562713468421737192_n.jpg" alt="Folders Corporativos"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-90">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3
+                                class="text-xl font-bold text-white mb-3 group-hover:text-brand-accent transition-colors">
+                                Folders Corporativos</h3>
+                            <div class="space-y-2 mt-4 text-sm">
+                                <p class="text-gray-300 flex items-start gap-2"><svg
+                                        class="w-4 h-4 text-brand-accent mt-0.5" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7"></path>
+                                    </svg> <span><strong class="text-white">Material:</strong> Cartulina Couché de 300g
+                                        (incluye troquelado de solapa).</span></p>
+                                <p class="text-gray-300 flex items-start gap-2"><svg
+                                        class="w-4 h-4 text-brand-accent mt-0.5" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7"></path>
+                                    </svg> <span><strong class="text-white">Empezando en:</strong> 250 unidades.</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/10 flex justify-between items-center">
+                            <span class="text-sm text-gray-400">Inversión:</span>
+                            <span class="text-xl font-black text-brand-accent">Desde 2 Bs./u</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5: Afiches Publicitarios -->
+                <div
+                    class="bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:border-brand-accent/50 hover:bg-white/10 transition-all duration-300 group shadow-lg hover:shadow-[0_0_20px_rgba(250,204,21,0.15)] flex flex-col h-full">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="logos/afiches.jpg" alt="Afiches Publicitarios"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-90">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3
+                                class="text-xl font-bold text-white mb-3 group-hover:text-brand-accent transition-colors">
+                                Afiches Publicitarios</h3>
+                            <div class="space-y-2 mt-4 text-sm">
+                                <p class="text-gray-300 flex items-start gap-2"><svg
+                                        class="w-4 h-4 text-brand-accent mt-0.5" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7"></path>
+                                    </svg> <span><strong class="text-white">Material:</strong> Papel Couché de
+                                        150g.</span></p>
+                                <p class="text-gray-300 flex items-start gap-2"><svg
+                                        class="w-4 h-4 text-brand-accent mt-0.5" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7"></path>
+                                    </svg> <span><strong class="text-white">Tamaños:</strong> 32x42 cm | 42x65 cm |
+                                        50x70 cm.</span></p>
+                                <p class="text-gray-300 flex items-start gap-2"><svg
+                                        class="w-4 h-4 text-brand-accent mt-0.5" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7"></path>
+                                    </svg> <span><strong class="text-white">Cantidad mínima:</strong> 250
+                                        unidades.</span></p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/10 flex justify-between items-center">
+                            <span class="text-sm text-gray-400">Inversión:</span>
+                            <span class="text-xl font-black text-brand-accent">Desde 450 Bs.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="imprenta-extra" class="hidden grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
+                <!-- Product 2: Volantes y Flyers -->
+                <div
+                    class="bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:border-brand-accent/50 hover:bg-white/10 transition-all duration-300 group shadow-lg hover:shadow-[0_0_20px_rgba(250,204,21,0.15)] flex flex-col h-full">
+                    <div class="h-56 overflow-hidden bg-white/5 relative">
+                        <img src="logos/650697837_2170788487010166_6814225034148319167_n.jpg" alt="Volantes y Flyers"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3
+                                class="text-xl font-bold text-white mb-3 group-hover:text-brand-accent transition-colors">
+                                Volantes y Flyers</h3>
+                            <div class="space-y-2 mt-4 text-sm">
+                                <p class="text-gray-300 flex items-start gap-2"><svg
+                                        class="w-4 h-4 text-brand-accent mt-0.5" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7"></path>
+                                    </svg> <span><strong class="text-white">Material:</strong> Papel Couché de 115g /
+                                        150g (brillante).</span></p>
+                                <p class="text-gray-300 flex items-start gap-2"><svg
+                                        class="w-4 h-4 text-brand-accent mt-0.5" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7"></path>
+                                    </svg> <span><strong class="text-white">Empezando en:</strong> 1.000
+                                        unidades.</span></p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/10 flex justify-between items-center">
+                            <span class="text-sm text-gray-400">Inversión:</span>
+                            <span class="text-xl font-black text-brand-accent">Desde 260 Bs.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3: Trípticos Publicitarios -->
+                <div
+                    class="bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:border-brand-accent/50 hover:bg-white/10 transition-all duration-300 group shadow-lg hover:shadow-[0_0_20px_rgba(250,204,21,0.15)] flex flex-col h-full">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="logos/tripticos.jpg" alt="Trípticos Publicitarios"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3
+                                class="text-xl font-bold text-white mb-3 group-hover:text-brand-accent transition-colors">
+                                Trípticos Publicitarios</h3>
+                            <div class="space-y-2 mt-4 text-sm">
+                                <p class="text-gray-300 flex items-start gap-2"><svg
+                                        class="w-4 h-4 text-brand-accent mt-0.5" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7"></path>
+                                    </svg> <span><strong class="text-white">Material:</strong> Papel Couché de 150g con
+                                        acabados de doblez precisos.</span></p>
+                                <p class="text-gray-300 flex items-start gap-2"><svg
+                                        class="w-4 h-4 text-brand-accent mt-0.5" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7"></path>
+                                    </svg> <span><strong class="text-white">Empezando en:</strong> 500 unidades.</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/10 flex justify-between items-center">
+                            <span class="text-sm text-gray-400">Inversión:</span>
+                            <span class="text-xl font-black text-brand-accent">Desde 350 Bs.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6: Hojas Membretadas -->
+                <div
+                    class="bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:border-brand-accent/50 hover:bg-white/10 transition-all duration-300 group shadow-lg hover:shadow-[0_0_20px_rgba(250,204,21,0.15)] flex flex-col h-full">
+                    <div class="h-56 overflow-hidden bg-white/5 relative">
+                        <img src="logos/hojas%20membretadas.jpg" alt="Hojas Membretadas"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3
+                                class="text-xl font-bold text-white mb-3 group-hover:text-brand-accent transition-colors">
+                                Hojas Membretadas</h3>
+                            <div class="space-y-2 mt-4 text-sm">
+                                <p class="text-gray-300 flex items-start gap-2"><svg
+                                        class="w-4 h-4 text-brand-accent mt-0.5" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7"></path>
+                                    </svg> <span><strong class="text-white">Material:</strong> Papel Bond premium de
+                                        75/90g (apto para impresora).</span></p>
+                                <p class="text-gray-300 flex items-start gap-2"><svg
+                                        class="w-4 h-4 text-brand-accent mt-0.5" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7"></path>
+                                    </svg> <span><strong class="text-white">Cantidad mínima:</strong> 500
+                                        unidades.</span></p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/10 flex justify-between items-center">
+                            <span class="text-sm text-gray-400">Inversión:</span>
+                            <span class="text-xl font-black text-brand-accent">300 Bs.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7: Talonarios Personalizados -->
+                <div
+                    class="bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:border-brand-accent/50 hover:bg-white/10 transition-all duration-300 group shadow-lg hover:shadow-[0_0_20px_rgba(250,204,21,0.15)] flex flex-col h-full lg:col-start-1 lg:col-span-1">
+                    <div class="h-56 overflow-hidden bg-gray-900 relative p-4 flex items-center justify-center">
+                        <img src="logos/Talonarios.jpg" alt="Talonarios Personalizados"
+                            class="max-w-full max-h-full object-contain group-hover:scale-110 transition-transform duration-700 opacity-90 drop-shadow-2xl">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3
+                                class="text-xl font-bold text-white mb-3 group-hover:text-brand-accent transition-colors">
+                                Talonarios Personalizados</h3>
+                            <div class="space-y-2 mt-4 text-sm">
+                                <p class="text-gray-300 flex items-start gap-2"><svg
+                                        class="w-4 h-4 text-brand-accent mt-0.5" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7"></path>
+                                    </svg> <span><strong class="text-white">Uso:</strong> Facturas, Notas de Venta,
+                                        Recibos o Comandas.</span></p>
+                                <p class="text-gray-300 flex items-start gap-2"><svg
+                                        class="w-4 h-4 text-brand-accent mt-0.5" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7"></path>
+                                    </svg> <span><strong class="text-white">Formatos:</strong> Oficio, Medio Oficio,
+                                        Cuarto de Oficio.</span></p>
+                                <p class="text-gray-300 flex items-start gap-2"><svg
+                                        class="w-4 h-4 text-brand-accent mt-0.5" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7"></path>
+                                    </svg> <span><strong class="text-white">Material:</strong> Papel Químico o
+                                        Bond.</span></p>
+                                <p class="text-gray-300 flex items-start gap-2"><svg
+                                        class="w-4 h-4 text-brand-accent mt-0.5" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7"></path>
+                                    </svg> <span><strong class="text-white">Cantidad mínima:</strong> 10
+                                        unidades.</span></p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/10 flex justify-between items-center">
+                            <span class="text-sm text-gray-400">Inversión:</span>
+                            <span class="text-xl font-black text-brand-accent">Desde 18 Bs.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8: Certificados y Reconocimientos -->
+                <div
+                    class="bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:border-brand-accent/50 hover:bg-white/10 transition-all duration-300 group shadow-lg hover:shadow-[0_0_20px_rgba(250,204,21,0.15)] flex flex-col h-full lg:col-span-1">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="logos/CERTIFICADOS.png" alt="Certificados y Reconocimientos"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3
+                                class="text-xl font-bold text-white mb-3 group-hover:text-brand-accent transition-colors">
+                                Certificados y Reconocimientos</h3>
+                            <div class="space-y-2 mt-4 text-sm">
+                                <p class="text-gray-300 flex items-start gap-2"><svg
+                                        class="w-4 h-4 text-brand-accent mt-0.5" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7"></path>
+                                    </svg> <span><strong class="text-white">Material:</strong> Cartulina Opalina o
+                                        Couché de 300g.</span></p>
+                                <p class="text-gray-300 flex items-start gap-2"><svg
+                                        class="w-4 h-4 text-brand-accent mt-0.5" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7"></path>
+                                    </svg> <span><strong class="text-white">Cantidad mínima:</strong> Desde 5
+                                        unidades.</span></p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/10 flex justify-between items-center">
+                            <span class="text-sm text-gray-400">Inversión:</span>
+                            <span class="text-xl font-black text-brand-accent">1,80 Bs./u</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 9: Papel Antigrasa -->
+                <div
+                    class="bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:border-brand-accent/50 hover:bg-white/10 transition-all duration-300 group shadow-lg hover:shadow-[0_0_20px_rgba(250,204,21,0.15)] flex flex-col h-full lg:col-span-1">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="logos/papel_anitgrasa.jpg" alt="Papel Antigrasa (Línea Gastronómica)"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <span
+                            class="absolute bottom-4 left-4 bg-brand-blue text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">Línea
+                            Gastronómica</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3
+                                class="text-xl font-bold text-white mb-3 group-hover:text-brand-accent transition-colors">
+                                Papel Antigrasa</h3>
+                            <div class="space-y-2 mt-4 text-sm">
+                                <p class="text-gray-300 flex items-start gap-2"><svg
+                                        class="w-4 h-4 text-brand-accent mt-0.5" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7"></path>
+                                    </svg> <span><strong class="text-white">Material:</strong> Papel alimenticio
+                                        (resistente a aceites).</span></p>
+                                <p class="text-gray-300 flex items-start gap-2"><svg
+                                        class="w-4 h-4 text-brand-accent mt-0.5" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7"></path>
+                                    </svg> <span><strong class="text-white">Cantidad mínima:</strong> 1.000
+                                        unidades.</span></p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/10 flex justify-between items-center">
+                            <span class="text-sm text-gray-400">Inversión:</span>
+                            <span class="text-xl font-black text-brand-accent">Desde 420 Bs.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 flex justify-center w-full relative z-20">
+                <button id="btn-imprenta-extra" class="inline-flex justify-center items-center bg-transparent border-2 border-brand-accent text-brand-accent hover:bg-brand-accent hover:text-brand-dark font-black text-lg px-8 py-4 rounded-full transition-all group shadow-[0_0_15px_rgba(250,204,21,0.2)] hover:shadow-[0_0_25px_rgba(250,204,21,0.4)] cursor-pointer">
+                    <span class="btn-text">Ver catálogo de imprenta completo</span>
+                    <svg class="ml-3 w-6 h-6 transition-transform duration-300 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+            </div>
+
+            <div class="mt-16 text-center">
+                <a href="#cotizador"
+                    class="inline-flex justify-center items-center bg-brand-accent hover:bg-brand-accentHover text-brand-dark font-black text-lg px-10 py-4 rounded-full transition-all hover:scale-105 shadow-[0_0_20px_rgba(250,204,21,0.3)]">
+                    Solicitar mi Pedido
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicación y Reseñas Section -->
+    <section id="ubicacion" class="py-24 relative overflow-hidden bg-brand-dark border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                
+                <!-- Columna: Ubicación -->
+                <div>
+                    <span class="text-brand-accent font-bold tracking-widest uppercase text-sm mb-3 block">Dónde Encontrarnos</span>
+                    <h2 class="text-4xl md:text-5xl font-black mb-6">Nuestro Taller de Producción</h2>
+                    <p class="text-gray-400 text-lg mb-8">
+                        Somos una <strong>imprenta digital integral</strong> con talleres en La Paz y Tarija. 
+                        Para tu comodidad y rapidez, <strong>coordinamos todos los pedidos vía WhatsApp</strong> y realizamos <strong>entregas directas a tu domicilio u oficina</strong> a nivel nacional (¡y nosotros cubrimos el 50% del costo de envío!).<br><br>
+                        Si necesitas ver la calidad de nuestros materiales, podemos visitarte con <strong>muestras físicas</strong> o eres totalmente bienvenido/a en nuestro taller.
+                    </p>
+                    
+                    <div class="bg-white/5 border border-white/10 rounded-3xl p-4 md:p-6 shadow-lg h-80 overflow-hidden">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1912.879590483256!2d-68.2258732!3d-16.5021774!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x915edf5986252b6f%3A0xe7e556e809d56d89!2sARTES%20GRAFER!5e0!3m2!1ses-419!2sbo!4v1714081045239!5m2!1ses-419!2sbo" class="w-full h-full rounded-2xl border-0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                    
+                    <div class="mt-6 flex flex-col sm:flex-row gap-4 items-center">
+                        <a href="https://www.google.com/maps/place/ARTES+GRAFER/@-16.5021722,-68.2284481,17z/data=!4m12!1m5!8m4!1e3!2s117150277679334217882!3m1!1e1!3m5!1s0x915edf5986252b6f:0xe7e556e809d56d89!8m2!3d-16.5021774!4d-68.2258732!16s%2Fg%2F11frnspt6w?entry=ttu&g_ep=EgoyMDI2MDQwMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="w-full sm:w-auto inline-flex justify-center items-center bg-white/5 hover:bg-white/10 text-white font-bold px-6 py-3 rounded-full border border-white/10 border-white/20 transition-all text-sm gap-2 whitespace-nowrap">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            Abrir en Google Maps
+                        </a>
+                        <p class="text-xs text-gray-500 hidden sm:block">Z. 16 de Julio, Calle V. Peñaloza esq. Alfonso Ugarte #2985. La Paz, Bolivia.</p>
+                    </div>
+                </div>
+
+                <!-- Columna: Reseñas -->
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-6 md:p-10 shadow-2xl relative">
+                    <!-- Deco bg -->
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-brand-accent/10 rounded-full blur-[50px] pointer-events-none"></div>
+                    
+                    <div class="flex justify-between items-center mb-8 border-b border-white/10 pb-4">
+                        <h3 class="text-2xl font-black text-white">Comunidad Artes Grafer</h3>
+                        <div class="flex items-center gap-2">
+                            <span class="text-brand-accent font-bold text-xl">4.9</span>
+                            <div class="flex text-brand-accent">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6 h-80 overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-brand-accent/50 scrollbar-track-transparent pb-10">
+                        <!-- Review 1 -->
+                        <div class="bg-white/5 p-5 rounded-2xl border border-white/5">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-brand-blue/30 rounded-full flex justify-center items-center text-brand-blue font-bold text-lg">C</div>
+                                    <div>
+                                        <h4 class="text-white font-bold text-sm">Carlos Martínez</h4>
+                                        <p class="text-xs text-gray-500">TechVision</p>
+                                    </div>
+                                </div>
+                                <div class="flex text-brand-accent">
+                                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-300">"El equipo de Artes Grafer superó mis expectativas. Tras años lidiando con imprentas que entregaban tarde, me demostraron que la calidad impecable en tiempo récord sí existe."</p>
+                        </div>
+                        
+                        <!-- Review 2 -->
+                        <div class="bg-white/5 p-5 rounded-2xl border border-white/5">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-brand-accent/20 rounded-full flex justify-center items-center text-brand-accent font-bold text-lg">L</div>
+                                    <div>
+                                        <h4 class="text-white font-bold text-sm">Laura Gutiérrez</h4>
+                                        <p class="text-xs text-gray-500">Emprendedora (Tarija)</p>
+                                    </div>
+                                </div>
+                                <div class="flex text-brand-accent">
+                                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-300">"Excelente servicio! Me diseñaron mis tarjetas digitales y el catálogo. Todo muy moderno y el precio justo. Los recomiendo al 100%."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute bottom-0 left-0 w-full p-6 pt-10 bg-gradient-to-t from-brand-dark via-brand-dark/95 to-transparent rounded-b-3xl">
+                        <button onclick="document.getElementById('modal-resena').classList.remove('hidden')" class="w-full bg-brand-accent hover:bg-brand-accentHover text-brand-dark font-black px-6 py-3 rounded-full transition-all text-sm uppercase tracking-wider shadow-lg flex justify-center items-center gap-2">
+                           Dejar un comentario
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal para dejar reseña (se enviará a FormSubmit o mail y el administrador debe añadirla manualmente porque es estático) -->
+        <div id="modal-resena" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+            <div class="bg-brand-dark border border-white/10 rounded-3xl p-8 w-full max-w-md relative shadow-2xl">
+                <button onclick="document.getElementById('modal-resena').classList.add('hidden')" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+                <h3 class="text-2xl font-bold text-white mb-2">Escribe tu reseña</h3>
+                <p class="text-gray-400 text-sm mb-6">Todas las reseñas son verificadas por el administrador antes de ser publicadas en el sitio web para evitar spam.</p>
+                <form action="https://formsubmit.co/artesgrafer@gmail.com" method="POST" class="space-y-4">
+                    <input type="hidden" name="_subject" value="Nueva Reseña de Cliente">
+                    <input type="hidden" name="_autoresponse" value="Gracias por tu reseña. El administrador la publicará pronto.">
+                    <input type="hidden" name="_next" value="https://artesgrafer.com"> <!-- reemplazar con dominio real -->
+                    <div class="flex gap-2 justify-center mb-4 text-brand-accent">
+                        <!-- Estrellas estéticas -->
+                        <span class="text-2xl cursor-pointer">★</span><span class="text-2xl cursor-pointer">★</span><span class="text-2xl cursor-pointer">★</span><span class="text-2xl cursor-pointer">★</span><span class="text-2xl cursor-pointer">★</span>
+                    </div>
+                    <div>
+                        <input type="text" name="Nombre" placeholder="Tu Nombre o Empresa" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors" required>
+                    </div>
+                    <div>
+                        <textarea name="Resena" placeholder="Cuéntanos tu experiencia trabajando con nosotros..." rows="4" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors" required></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-brand-accent hover:bg-brand-accentHover text-brand-dark font-black px-8 py-3 rounded-full transition-all">Enviar Reseña</button>
+                </form>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Smart Quote CTA (Multi-step Form) -->
+    <section id="cotizador" class="py-24 relative bg-brand-dark z-20">
+        <!-- Decoration -->
+        <div class="absolute inset-0 bg-brand-blue/5"></div>
+        <div
+            class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-brand-accent/50 to-transparent">
+        </div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-black mb-4">Inicia tu Proyecto sin Fricciones</h2>
+                <p class="text-gray-400 text-lg">Responde unas simples preguntas y obtén una cotización precisa y
+                    personalizada.</p>
+            </div>
+
+            <div
+                class="bg-white/5 border border-white/10 rounded-3xl p-6 md:p-12 shadow-2xl backdrop-blur-xl relative overflow-hidden">
+                <!-- Progress Bar -->
+                <div class="absolute top-0 left-0 w-full h-1 bg-white/5">
+                    <div class="h-full bg-brand-accent transition-all duration-500 w-1/4" id="form-progress"></div>
+                </div>
+
+                <form id="multi-step-form" class="relative mt-4">
+
+                    <!-- Step 1: Type of Project -->
+                    <div class="form-step active-step" data-step="1">
+                        <h3 class="text-2xl font-bold mb-6 text-white text-center">1. ¿Qué tipo de proyecto necesitas?
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <label class="relative cursor-pointer group">
+                                <input type="radio" name="projectType" value="Diseño" class="peer sr-only" required>
+                                <div
+                                    class="p-6 border-2 border-white/10 rounded-2xl bg-white/5 peer-checked:border-brand-accent peer-checked:bg-brand-accent/10 transition-all hover:bg-white/10 text-center h-full flex flex-col items-center justify-center gap-3">
+                                    <svg class="w-10 h-10 text-gray-400 peer-checked:text-brand-accent transition-colors"
+                                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                            d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z">
+                                        </path>
+                                    </svg>
+                                    <span class="font-bold text-white block">Diseño Exclusivo</span>
+                                </div>
+                                <div
+                                    class="absolute top-4 right-4 text-brand-accent opacity-0 peer-checked:opacity-100 transition-opacity">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd"
+                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                            clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                            </label>
+
+                            <label class="relative cursor-pointer group">
+                                <input type="radio" name="projectType" value="Impresión" class="peer sr-only">
+                                <div
+                                    class="p-6 border-2 border-white/10 rounded-2xl bg-white/5 peer-checked:border-brand-accent peer-checked:bg-brand-accent/10 transition-all hover:bg-white/10 text-center h-full flex flex-col items-center justify-center gap-3">
+                                    <svg class="w-10 h-10 text-gray-400 peer-checked:text-brand-accent transition-colors"
+                                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                            d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z">
+                                        </path>
+                                    </svg>
+                                    <span class="font-bold text-white block">Impresión Pura</span>
+                                </div>
+                                <div
+                                    class="absolute top-4 right-4 text-brand-accent opacity-0 peer-checked:opacity-100 transition-opacity">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd"
+                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                            clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                            </label>
+
+                            <label class="relative cursor-pointer group">
+                                <input type="radio" name="projectType" value="Pack Completo" class="peer sr-only">
+                                <div
+                                    class="p-6 border-2 border-white/10 rounded-2xl bg-white/5 peer-checked:border-brand-accent peer-checked:bg-brand-accent/10 transition-all hover:bg-white/10 text-center h-full flex flex-col items-center justify-center gap-3">
+                                    <svg class="w-10 h-10 text-gray-400 peer-checked:text-brand-accent transition-colors"
+                                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                            d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z">
+                                        </path>
+                                    </svg>
+                                    <span class="font-bold text-white block">Diseño + Impresión</span>
+                                </div>
+                                <div
+                                    class="absolute top-4 right-4 text-brand-accent opacity-0 peer-checked:opacity-100 transition-opacity">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd"
+                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                            clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="mt-8 flex justify-end">
+                            <button type="button"
+                                class="next-btn bg-white hover:bg-gray-100 text-brand-dark font-bold px-8 py-3 rounded-full transition-colors flex items-center gap-2">
+                                Continuar <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: File Status -->
+                    <div class="form-step hidden" data-step="2">
+                        <h3 class="text-2xl font-bold mb-6 text-white text-center">2. ¿Cuál es el estado de tus
+                            archivos?</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <label class="relative cursor-pointer group">
+                                <input type="radio" name="fileStatus" value="Archivo Listo" class="peer sr-only">
+                                <div
+                                    class="p-8 border-2 border-white/10 rounded-2xl bg-white/5 peer-checked:border-brand-accent peer-checked:bg-brand-accent/10 transition-all hover:bg-white/10 flex flex-col justify-center gap-4">
+                                    <h4 class="text-xl font-bold text-white">Tengo mi archivo listo</h4>
+                                    <p class="text-gray-400 text-sm">Ya tengo el diseño final (PDF, AI, etc.) y solo
+                                        necesito que lo impriman con calidad premium.</p>
+                                </div>
+                                <div
+                                    class="absolute top-4 right-4 text-brand-accent opacity-0 peer-checked:opacity-100 transition-opacity">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd"
+                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                            clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                            </label>
+
+                            <label class="relative cursor-pointer group">
+                                <input type="radio" name="fileStatus" value="Necesito Diseño" class="peer sr-only">
+                                <div
+                                    class="p-8 border-2 border-white/10 rounded-2xl bg-white/5 peer-checked:border-brand-accent peer-checked:bg-brand-accent/10 transition-all hover:bg-white/10 flex flex-col justify-center gap-4">
+                                    <h4 class="text-xl font-bold text-white">Necesito diseño desde cero</h4>
+                                    <p class="text-gray-400 text-sm">Tengo la idea pero necesito la magia creativa de
+                                        Artes Grafer para hacerlo realidad.</p>
+                                </div>
+                                <div
+                                    class="absolute top-4 right-4 text-brand-accent opacity-0 peer-checked:opacity-100 transition-opacity">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd"
+                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                            clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="mt-8 flex justify-between">
+                            <button type="button"
+                                class="prev-btn text-gray-400 hover:text-white font-bold py-3 px-4 transition-colors">Volver</button>
+                            <button type="button"
+                                class="next-btn bg-white hover:bg-gray-100 text-brand-dark font-bold px-8 py-3 rounded-full transition-colors flex items-center gap-2">
+                                Continuar <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Especificaciones y Tiempos -->
+                    <div class="form-step hidden" data-step="3">
+                        <h3 class="text-2xl font-bold mb-6 text-white text-center">3. Especificaciones del Producto</h3>
+                        <div class="space-y-4 max-w-lg mx-auto">
+                            <div>
+                                <input type="text" name="NombreDelProducto" placeholder="Nombre del Producto"
+                                    class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors"
+                                    required>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <input type="text" name="Cantidad" placeholder="Cantidad"
+                                        class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors"
+                                        required>
+                                </div>
+                                <div>
+                                    <input type="text" name="Medidas" placeholder="Medidas"
+                                        class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors"
+                                        required>
+                                </div>
+                            </div>
+                            <div>
+                                <textarea name="OtrasEspecificaciones" placeholder="Agregar otras especificaciones"
+                                    rows="3"
+                                    class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-gray-300 mb-2 mt-4">Urgencia del
+                                    Proyecto</label>
+                                <select name="Urgencia"
+                                    class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors appearance-none"
+                                    required>
+                                    <option value="" disabled selected class="text-gray-900">¿Qué tan urgente es?
+                                    </option>
+                                    <option value="Normal" class="text-gray-900">Normal (Tiempos estándar de producción)
+                                    </option>
+                                    <option value="Urgente" class="text-gray-900 text-brand-accent font-bold">¡Lo
+                                        necesito para ayer! (Prioridad Alta)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mt-8 flex justify-between max-w-lg mx-auto">
+                            <button type="button"
+                                class="prev-btn text-gray-400 hover:text-white font-bold py-3 px-4 transition-colors">Volver</button>
+                            <button type="button"
+                                class="next-btn bg-white hover:bg-gray-100 text-brand-dark font-bold px-8 py-3 rounded-full transition-colors flex items-center gap-2">
+                                Continuar <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Contact -->
+                    <div class="form-step hidden" data-step="4">
+                        <h3 class="text-2xl font-bold mb-6 text-white text-center">4. Último paso. ¡Hagámoslo realidad!
+                        </h3>
+                        <p class="text-center text-gray-400 mb-8 max-w-lg mx-auto">Déjanos tus datos para enviarte la
+                            propuesta hoy mismo sin compromiso.</p>
+
+                        <div class="space-y-4 max-w-lg mx-auto">
+                            <div>
+                                <input type="text" name="name" placeholder="Tu Nombre Completo"
+                                    class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors"
+                                    required>
+                            </div>
+                            <div>
+                                <input type="email" name="email" placeholder="Correo Electrónico Comercial"
+                                    class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors"
+                                    required>
+                            </div>
+                            <div>
+                                <input type="tel" name="phone" placeholder="Teléfono / WhatsApp"
+                                    class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors"
+                                    required>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex justify-between items-center max-w-lg mx-auto">
+                            <button type="button"
+                                class="prev-btn text-gray-400 hover:text-white font-bold py-3 px-4 transition-colors">Volver</button>
+                            <button type="submit"
+                                class="bg-brand-accent hover:bg-brand-accentHover text-brand-dark font-black px-8 py-4 rounded-full transition-all hover:scale-105 shadow-[0_0_20px_rgba(250,204,21,0.3)] flex items-center gap-2 text-lg">
+                                Solicitar Cotización
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto" class="bg-black pt-16 pb-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <!-- Branding -->
+                <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                    <a href="#"
+                        class="bg-white/95 px-6 py-3 rounded-2xl shadow-lg inline-block hover:scale-105 transition-transform mb-6">
+                        <img src="logos/logo%20sin%20fondo.png" alt="Artes Grafer" class="h-16 w-auto object-contain">
+                    </a>
+                    <p class="text-gray-400 text-sm">Tu aliado en impresión y diseño gráfico premium. Llevamos tus ideas
+                        al mundo tangible con la mejor calidad.</p>
+                </div>
+
+                <!-- Contact Links -->
+                <div class="flex flex-col items-center md:items-start space-y-4">
+                    <h4 class="text-white font-bold text-lg mb-2">Contacto Directo</h4>
+                    <a href="https://wa.me/59169663851" target="_blank"
+                        class="text-gray-400 hover:text-brand-accent transition-colors flex items-center gap-3">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                        </svg>
+                        +591 69663851
+                    </a>
+                    <a href="mailto:artesgrafer@gmail.com"
+                        class="text-gray-400 hover:text-brand-accent transition-colors flex items-center gap-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                            </path>
+                        </svg>
+                        artesgrafer@gmail.com
+                    </a>
+                </div>
+
+                <!-- Social Media -->
+                <div class="flex flex-col items-center md:items-start space-y-4">
+                    <h4 class="text-white font-bold text-lg mb-2">Síguenos</h4>
+                    <div class="flex gap-4">
+                        <a href="https://www.facebook.com/artesgrafer" target="_blank"
+                            class="bg-white/5 p-3 rounded-full text-gray-400 hover:text-brand-accent hover:bg-white/10 transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                        </a>
+                        <a href="https://www.tiktok.com/@artesgraficasfer" target="_blank"
+                            class="bg-white/5 p-3 rounded-full text-gray-400 hover:text-brand-accent hover:bg-white/10 transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-600 text-sm">© 2026 Artes Grafer. Todos los derechos reservados.</p>
+                <div class="flex gap-4 text-sm text-gray-600">
+                    <a href="#" class="hover:text-gray-400 transition-colors">La Paz | Tarija, Bolivia</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
